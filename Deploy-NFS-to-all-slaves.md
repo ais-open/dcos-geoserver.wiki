@@ -1,6 +1,7 @@
 List agents: `dcos node --json | jq '.[] | select(.type=="agent") | .id'`
 
 Run commands on agents:
+```
 cat << EOF > commands.txt
 sudo mkdir /shared
 sudo mkdir /var/lib/nfs
@@ -14,3 +15,4 @@ do cat commands.txt | while read line
 do dcos node ssh '$line' --master-proxy --private-ip=$node
 done
 done
+```
